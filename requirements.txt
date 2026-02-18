@@ -1,0 +1,10 @@
+# Core ML libraries (for api.py)
+tensorflow>=2.13.0
+numpy>=1.24.0
+pillow>=10.0.0
+h5py>=3.9.0
+
+# API dependencies
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6

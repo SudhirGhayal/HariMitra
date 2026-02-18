@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HariMitra - AI Crop Disease Detection</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="leaf-icon">🌿</span>
+                <span class="logo-text">HariMitra</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#detect" class="nav-link">Detect Disease</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Detect Crop Diseases Instantly</h1>
+                <p class="hero-subtitle">Upload a crop leaf image and let AI identify plant diseases</p>
+                <button class="cta-button" onclick="scrollToDetect()">
+                    Start Detection
+                    <span class="arrow">→</span>
+                </button>
+            </div>
+            <div class="hero-decoration">
+                <div class="floating-leaf">🌱</div>
+                <div class="floating-leaf">🍃</div>
+                <div class="floating-leaf">🌿</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Detection Section -->
+    <section id="detect" class="detect-section">
+        <div class="section-container">
+            <h2 class="section-title">Upload & Analyze</h2>
+            <p class="section-subtitle">Get instant AI-powered disease detection results</p>
+
+            <div class="detection-card">
+                <!-- Upload Area -->
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept="image/jpeg,image/png,image/jpg" hidden>
+                    <div class="upload-content">
+                        <div class="upload-icon">📁</div>
+                        <h3>Drag & Drop Your Image Here</h3>
+                        <p>or</p>
+                        <button class="browse-button" onclick="document.getElementById('fileInput').click()">
+                            Browse Files
+                        </button>
+                        <p class="upload-hint">Supported formats: JPG, PNG</p>
+                    </div>
+                </div>
+
+                <!-- Image Preview -->
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <div class="preview-header">
+                        <h3>Selected Image</h3>
+                        <button class="remove-button" onclick="removeImage()">✕ Remove</button>
+                    </div>
+                    <img id="imagePreview" src="" alt="Preview">
+                    <button class="analyze-button" id="analyzeButton" onclick="analyzeImage()">
+                        <span class="button-icon">🔍</span>
+                        Analyze Disease
+                    </button>
+                </div>
+
+                <!-- Loading Indicator -->
+                <div class="loading-container" id="loadingContainer" style="display: none;">
+                    <div class="spinner"></div>
+                    <p class="loading-text">🌱 Analyzing plant health...</p>
+                    <p class="loading-subtext">Please wait while our AI examines the image</p>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-container" id="resultsContainer" style="display: none;">
+                    <div class="results-card">
+                        <div class="results-header">
+                            <h3>Detection Results</h3>
+                            <div class="health-badge" id="healthBadge">
+                                <span class="badge-icon">🟢</span>
+                                <span class="badge-text">Healthy</span>
+                            </div>
+                        </div>
+
+                        <div class="result-details">
+                            <div class="result-item">
+                                <label>Plant Type:</label>
+                                <p id="plantType">-</p>
+                            </div>
+                            <div class="result-item">
+                                <label>Condition:</label>
+                                <p id="condition">-</p>
+                            </div>
+                            <div class="result-item">
+                                <label>Confidence:</label>
+                                <div class="confidence-display">
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill" id="confidenceFill"></div>
+                                    </div>
+                                    <span class="confidence-text" id="confidenceText">0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="treatment-section" id="treatmentSection">
+                            <h4>📋 Description</h4>
+                            <p id="diseaseDescription">-</p>
+                            
+                            <h4>💊 Recommended Treatment</h4>
+                            <p id="treatmentInfo">-</p>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="secondary-button" onclick="analyzeAnother()">
+                                Analyze Another Image
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div class="error-container" id="errorContainer" style="display: none;">
+                    <div class="error-card">
+                        <div class="error-icon">⚠️</div>
+                        <h3 id="errorTitle">Oops! Something went wrong</h3>
+                        <p id="errorMessage">Please try again</p>
+                        <button class="retry-button" onclick="retryAnalysis()">
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="section-container">
+            <h2 class="section-title">About HariMitra</h2>
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="about-icon">🤖</div>
+                    <h3>AI-Powered Detection</h3>
+                    <p>Our advanced machine learning model can identify 38 different plant diseases with high accuracy.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🌾</div>
+                    <h3>Farmer Friendly</h3>
+                    <p>Simple interface designed for farmers to quickly diagnose crop diseases and get treatment recommendations.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">⚡</div>
+                    <h3>Instant Results</h3>
+                    <p>Get disease detection results in seconds, helping you take quick action to protect your crops.</p>
+                </div>
+            </div>
+
+            <div class="supported-crops">
+                <h3>Supported Crops</h3>
+                <div class="crops-grid">
+                    <span class="crop-tag">🍎 Apple</span>
+                    <span class="crop-tag">🫐 Blueberry</span>
+                    <span class="crop-tag">🍒 Cherry</span>
+                    <span class="crop-tag">🌽 Corn</span>
+                    <span class="crop-tag">🍇 Grape</span>
+                    <span class="crop-tag">🍊 Orange</span>
+                    <span class="crop-tag">🍑 Peach</span>
+                    <span class="crop-tag">🌶️ Pepper</span>
+                    <span class="crop-tag">🥔 Potato</span>
+                    <span class="crop-tag">🫐 Raspberry</span>
+                    <span class="crop-tag">🫘 Soybean</span>
+                    <span class="crop-tag">🎃 Squash</span>
+                    <span class="crop-tag">🍓 Strawberry</span>
+                    <span class="crop-tag">🍅 Tomato</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-decoration">
+                <span class="footer-leaf">🌿</span>
+                <span class="footer-leaf">🍃</span>
+            </div>
+            <p class="footer-text">Powered by AI & Hugging Face</p>
+            <p class="footer-subtext">HariMitra © 2025 | Helping Farmers Protect Their Crops</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
